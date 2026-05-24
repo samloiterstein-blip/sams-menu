@@ -1,4 +1,4 @@
-# Menu Suite
+# Sam's Menu
 
 A web-based seasonal dinner menu platform with an editorial, luxury hospitality aesthetic.
 
