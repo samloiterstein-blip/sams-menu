@@ -1,0 +1,292 @@
+{
+  "restaurantName": "Sam's Menu",
+  "tagline": "Seasonal Supper · Private Table",
+  "about": {
+    "headline": "A table set for the season",
+    "paragraphs": [
+      "Sam's Menu is a personal collection of seasonal dinner menus — cocktails, courses, and pairings composed with the same care you'd find in a private dining room.",
+      "Each menu changes with the season, not the week. Every drink and dish is part of a single narrative: meant to be read slowly, savored deliberately, and remembered long after the last glass is poured."
+    ],
+    "philosophy": [
+      "Dinner only, always",
+      "Ingredients named with intention",
+      "Pairings offered, never imposed",
+      "Menus archived, never discarded"
+    ]
+  },
+  "seasons": [
+    {
+      "id": "season-spring-2026",
+      "slug": "spring-2026",
+      "title": "Dinner Cocktails",
+      "subtitle": "A seasonal selection highlighting herbs, citrus, florals, bitterness, and restrained sweetness.",
+      "year": 2026,
+      "season": "spring",
+      "published": true,
+      "archived": false,
+      "cocktailSectionTitle": "Dinner Cocktails",
+      "digestifSectionTitle": "After Dinner",
+      "digestifSectionSubtitle": "Optional Digestif Section",
+      "menu": {
+        "firstCourse": [],
+        "secondCourse": [],
+        "thirdCourse": [],
+        "cocktails": [
+          {
+            "id": "ck-1",
+            "number": "01",
+            "name": "Greenhouse Martini",
+            "profile": "Bright · Herbal · Mineral",
+            "ingredients": [
+              "Beefeater Gin",
+              "Lillet Blanc",
+              "Dry vermouth",
+              "Fresh cucumber essence",
+              "Lemon oil",
+              "Pinch sea salt"
+            ],
+            "preparation": "Stirred, served up.",
+            "description": "A spring martini that drinks cooler and softer than a classic. Floral without becoming perfume.",
+            "group": "dinner",
+            "image": "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=800&h=1000&q=80"
+          },
+          {
+            "id": "ck-2",
+            "number": "02",
+            "name": "The Conservatory",
+            "profile": "Floral · Effervescent · Citrus",
+            "ingredients": [
+              "St-Germain",
+              "Aperol",
+              "Lillet Blanc",
+              "Grapefruit",
+              "Sparkling water"
+            ],
+            "preparation": "Built tall over ice.",
+            "description": "Low proof. Afternoon-on-a-patio energy. Aperol bitterness keeps the elderflower restrained.",
+            "group": "dinner",
+            "image": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&h=1000&q=80"
+          },
+          {
+            "id": "ck-3",
+            "number": "03",
+            "name": "Orchard Smoke",
+            "profile": "Dry Fruit · Spice · Warm",
+            "ingredients": [
+              "Rittenhouse Rye",
+              "Sweet vermouth",
+              "Luxardo",
+              "Orange bitters",
+              "Torched rosemary"
+            ],
+            "preparation": "Stirred.",
+            "description": "A spring transition drink: winter structure with brighter aromatics. Not as heavy as a Manhattan.",
+            "group": "dinner",
+            "image": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=800&h=1000&q=80"
+          },
+          {
+            "id": "ck-4",
+            "number": "04",
+            "name": "White Linen (House Version)",
+            "profile": "Crisp · Floral · Garden",
+            "ingredients": [
+              "Absolut Vodka",
+              "St-Germain",
+              "Fresh lemon",
+              "Cucumber",
+              "Mint"
+            ],
+            "preparation": "Shaken.",
+            "description": "Refreshing but polished; avoids sugary brunch territory.",
+            "group": "dinner",
+            "image": "https://images.unsplash.com/photo-1592858167090-2473780d894d?auto=format&fit=crop&w=800&h=1000&q=80"
+          },
+          {
+            "id": "ck-5",
+            "number": "05",
+            "name": "Sunset in Jalisco",
+            "profile": "Earthy · Bitter · Orange",
+            "ingredients": [
+              "Teremana Reposado",
+              "Aperol",
+              "Lime",
+              "Orange peel",
+              "Tiny measure agave (optional)"
+            ],
+            "preparation": "Shaken over large cube.",
+            "description": "Tequila-forward with restrained bitterness. Feels like spring moving toward summer.",
+            "group": "dinner",
+            "image": "https://images.unsplash.com/photo-1550426735-c33c7ce414ff?auto=format&fit=crop&w=800&h=1000&q=80"
+          },
+          {
+            "id": "ck-6",
+            "number": "06",
+            "name": "The Diplomat",
+            "profile": "Elegant · Aromatic · Dry",
+            "ingredients": [
+              "Gin",
+              "Lillet Blanc",
+              "Triple Sec (minimal)",
+              "Dry vermouth",
+              "Lemon twist"
+            ],
+            "preparation": "Stirred.",
+            "description": "The most formal drink on the menu. Somewhere between a martini and old European aperitif.",
+            "group": "dinner",
+            "image": "https://images.unsplash.com/photo-1609951651556-5334e2706168?auto=format&fit=crop&w=800&h=1000&q=80"
+          },
+          {
+            "id": "ck-7",
+            "number": "07",
+            "name": "Spring Boulevardier",
+            "profile": "Bitter · Orange · Structured",
+            "ingredients": [
+              "Rittenhouse Rye",
+              "Aperol",
+              "Sweet vermouth"
+            ],
+            "preparation": "Stirred.",
+            "description": "Lighter and more floral than a traditional Boulevardier because Aperol replaces Campari.",
+            "group": "dinner",
+            "image": "https://images.unsplash.com/photo-1556855810-ac404aa91e85?auto=format&fit=crop&w=800&h=1000&q=80"
+          },
+          {
+            "id": "ck-8",
+            "number": "08",
+            "name": "Last Light",
+            "profile": "Stone Fruit · Floral · Silk",
+            "ingredients": [
+              "Reposado Tequila",
+              "St-Germain",
+              "Lillet Blanc",
+              "Luxardo",
+              "Lemon"
+            ],
+            "preparation": "Shaken, coupe.",
+            "description": "Unexpected and elegant. Almost white peach in character.",
+            "group": "dinner",
+            "image": "https://images.unsplash.com/photo-1657313666513-70770d329ef4?auto=format&fit=crop&w=800&h=1000&q=80"
+          },
+          {
+            "id": "ck-9",
+            "number": "09",
+            "name": "The Library",
+            "profile": "Quiet · Structured · Warm",
+            "ingredients": [
+              "Rittenhouse Rye",
+              "Sweet Vermouth",
+              "Luxardo",
+              "Orange bitters"
+            ],
+            "description": "A quieter Manhattan variation.",
+            "group": "digestif",
+            "image": "https://images.unsplash.com/photo-1587223962930-cb7f31384c19?auto=format&fit=crop&w=800&h=1000&q=80"
+          },
+          {
+            "id": "ck-10",
+            "number": "10",
+            "name": "Orange Chapel",
+            "profile": "Cold · Dry · Citrus",
+            "ingredients": [
+              "Vodka",
+              "Triple Sec",
+              "Lillet Blanc",
+              "Lemon"
+            ],
+            "description": "Very cold, very dry.",
+            "group": "digestif",
+            "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&h=1000&q=80"
+          }
+        ]
+      },
+      "createdAt": "2026-03-01T00:00:00.000Z",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "season-winter-2025",
+      "slug": "winter-2025",
+      "title": "Winter Menu",
+      "subtitle": "By the fire",
+      "year": 2025,
+      "season": "winter",
+      "published": true,
+      "archived": true,
+      "heroImage": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80",
+      "heroCaption": "The dining room at dusk",
+      "menu": {
+        "firstCourse": [
+          {
+            "id": "w-fc-1",
+            "name": "Parsnip & Apple Soup",
+            "description": "Roasted parsnip, Honeycrisp apple, brown butter, sage",
+            "ingredients": [
+              "parsnip",
+              "Honeycrisp apple",
+              "brown butter",
+              "sage",
+              "cream"
+            ],
+            "dietary": [
+              "vegetarian",
+              "gluten-free"
+            ],
+            "winePairing": "2022 Grüner Veltliner, Austria"
+          }
+        ],
+        "secondCourse": [
+          {
+            "id": "w-sc-1",
+            "name": "Braised Short Rib",
+            "description": "Red wine braise, celery root purée, gremolata",
+            "ingredients": [
+              "beef short rib",
+              "red wine",
+              "celery root",
+              "parsley",
+              "lemon zest"
+            ],
+            "dietary": [
+              "gluten-free",
+              "dairy-free"
+            ],
+            "winePairing": "2019 Barolo, Piedmont"
+          }
+        ],
+        "thirdCourse": [
+          {
+            "id": "w-tc-1",
+            "name": "Sticky Toffee Pudding",
+            "description": "Date sponge, toffee sauce, crème fraîche",
+            "ingredients": [
+              "dates",
+              "flour",
+              "butter",
+              "brown sugar",
+              "crème fraîche"
+            ],
+            "dietary": [
+              "vegetarian"
+            ],
+            "winePairing": "Tawny Port, 20 Year"
+          }
+        ],
+        "cocktails": [
+          {
+            "id": "w-ck-1",
+            "name": "Hearthside",
+            "description": "Bourbon, maple, cinnamon, orange peel",
+            "ingredients": [
+              "bourbon",
+              "maple syrup",
+              "cinnamon",
+              "orange peel"
+            ],
+            "image": "https://images.unsplash.com/photo-1563223771-5fe4038fbfc9?auto=format&fit=crop&w=800&h=1000&q=80"
+          }
+        ]
+      },
+      "createdAt": "2025-12-01T00:00:00.000Z",
+      "updatedAt": "2025-12-15T00:00:00.000Z"
+    }
+  ]
+}

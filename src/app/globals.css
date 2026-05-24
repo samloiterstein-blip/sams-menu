@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-parchment: #f7f3eb;
+  --color-parchment-dark: #ede6d8;
+  --color-ink: #2c2a26;
+  --color-ink-muted: #5c574f;
+  --color-forest: #1e3a2f;
+  --color-forest-light: #2d4a3e;
+  --color-sage: #8a9a7e;
+  --color-gold: #b8956a;
+  --color-gold-light: #d4b896;
+  --color-blush: #e8ddd4;
+  --color-cream: #faf8f4;
+
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-lora);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-parchment);
+  color: var(--color-ink);
+  font-family: var(--font-body), Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-gold-light);
+  color: var(--color-ink);
+}
+
+.font-display {
+  font-family: var(--font-display), "Times New Roman", serif;
+}
+
+.font-body {
+  font-family: var(--font-body), Georgia, serif;
+}
+
+.label-caps {
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.botanical-line {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12' fill='none'%3E%3Cpath d='M0 6h45M75 6h45M52 6c2-3 4-4 8-4s6 1 8 4c-2 3-4 4-8 4s-6-1-8-4z' stroke='%23b8956a' stroke-width='0.75' opacity='0.6'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  height: 12px;
+}
+
+.menu-item-name {
+  font-family: var(--font-display), serif;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+
+.cocktail-card {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-blush) 70%, transparent);
+}
+
+.cocktail-card:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .menu-item-name {
+    font-size: 1.5rem;
+  }
+}
+
+.hero-gradient {
+  background: linear-gradient(
+    to bottom,
+    rgba(44, 42, 38, 0.15) 0%,
+    rgba(44, 42, 38, 0.45) 100%
+  );
+}
+
+.admin-input {
+  width: 100%;
+  border: 1px solid var(--color-blush);
+  background: var(--color-cream);
+  padding: 0.625rem 0.875rem;
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  transition: border-color 0.2s ease;
+}
+
+.admin-input:focus {
+  outline: none;
+  border-color: var(--color-gold);
+}
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.admin-btn-primary {
+  background: var(--color-forest);
+  color: var(--color-cream);
+  border: 1px solid var(--color-forest);
+}
+
+.admin-btn-primary:hover {
+  background: var(--color-forest-light);
+}
+
+.admin-btn-secondary {
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-blush);
+}
+
+.admin-btn-secondary:hover {
+  border-color: var(--color-gold);
+  color: var(--color-forest);
+}
+
+.admin-btn-danger {
+  background: transparent;
+  color: #8b3a3a;
+  border: 1px solid #d4a5a5;
+}
+
+.admin-btn-danger:hover {
+  background: #fdf5f5;
+}
