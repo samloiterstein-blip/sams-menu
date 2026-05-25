@@ -69,6 +69,15 @@ export function CocktailCard({
               {item.description}
             </p>
           )}
+
+          {item.winePairing && (
+            <p className="mt-5 pt-4 border-t border-blush/50">
+              <span className="label-caps text-[0.625rem] text-forest/70 block mb-1">
+                Pairs With
+              </span>
+              {item.winePairing}
+            </p>
+          )}
         </div>
       </div>
     </article>

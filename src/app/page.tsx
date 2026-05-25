@@ -1,16 +1,8 @@
 import Link from "next/link";
 import { MenuDisplay } from "@/components/menu-display";
 import { MenuHero } from "@/components/menu-hero";
+import { MenuSectionNav } from "@/components/menu-section-nav";
 import { getCurrentSeason } from "@/lib/data";
-import { SECTION_LABELS } from "@/lib/types";
-import type { CourseSection } from "@/lib/types";
-
-const NAV_ORDER: CourseSection[] = [
-  "cocktails",
-  "firstCourse",
-  "secondCourse",
-  "thirdCourse",
-];
 
 export default async function HomePage() {
   const season = await getCurrentSeason();
@@ -35,27 +27,7 @@ export default async function HomePage() {
       <MenuHero season={season} />
 
       <div className="mx-auto max-w-5xl px-6 py-14 md:px-8 md:py-20">
-        <nav
-          aria-label="Menu sections"
-          className="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-16 md:mb-24"
-        >
-          {NAV_ORDER.map((key) => {
-            const count = season.menu[key].length;
-            if (count === 0) return null;
-            return (
-              <a
-                key={key}
-                href={`#${key}`}
-                className="label-caps text-ink-muted hover:text-forest transition-colors"
-              >
-                {key === "cocktails" && season.cocktailSectionTitle
-                  ? season.cocktailSectionTitle
-                  : SECTION_LABELS[key]}
-              </a>
-            );
-          })}
-        </nav>
-
+        <MenuSectionNav menu={season.menu} season={season} />
         <MenuDisplay menu={season.menu} season={season} />
       </div>
     </>

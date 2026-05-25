@@ -19,7 +19,7 @@ export async function SiteHeader() {
         <nav className="flex items-center gap-6 md:gap-8">
           <Link
             href="/"
-            className="label-caps text-ink-muted hover:text-forest transition-colors hidden sm:block"
+            className="label-caps text-ink-muted hover:text-forest transition-colors"
           >
             Menu
           </Link>
@@ -28,12 +28,6 @@ export async function SiteHeader() {
             className="label-caps text-ink-muted hover:text-forest transition-colors"
           >
             Archive
-          </Link>
-          <Link
-            href="/about"
-            className="label-caps text-ink-muted hover:text-forest transition-colors"
-          >
-            About
           </Link>
         </nav>
       </div>

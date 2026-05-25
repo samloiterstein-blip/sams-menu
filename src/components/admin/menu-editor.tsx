@@ -20,6 +20,7 @@ import type {
 } from "@/lib/types";
 import {
   DIETARY_LABELS,
+  EMPTY_MENU,
   SECTION_LABELS,
   SEASON_LABELS,
 } from "@/lib/types";
@@ -27,14 +28,18 @@ import { generateId } from "@/lib/utils";
 
 function MenuEditorInner({ season }: { season: Season }) {
   const router = useRouter();
-  const [menu, setMenu] = useState<MenuSection>(season.menu);
+  const [menu, setMenu] = useState<MenuSection>({
+    ...EMPTY_MENU,
+    ...season.menu,
+    cocktails: season.menu.cocktails ?? [],
+  });
   const [meta, setMeta] = useState({
     title: season.title,
     subtitle: season.subtitle,
     heroImage: season.heroImage ?? "",
     heroCaption: season.heroCaption ?? "",
   });
-  const [activeSection, setActiveSection] = useState<CourseSection>("firstCourse");
+  const [activeSection, setActiveSection] = useState<CourseSection>("mains");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(
     null
@@ -85,7 +90,7 @@ function MenuEditorInner({ season }: { season: Season }) {
   }
 
   function updateMenuItem(
-    section: "firstCourse" | "secondCourse" | "thirdCourse",
+    section: Exclude<CourseSection, "cocktails">,
     id: string,
     field: keyof MenuItem,
     value: string | string[] | DietaryTag[]
@@ -107,7 +112,7 @@ function MenuEditorInner({ season }: { season: Season }) {
     }));
   }
 
-  function addMenuItem(section: "firstCourse" | "secondCourse" | "thirdCourse") {
+  function addMenuItem(section: Exclude<CourseSection, "cocktails">) {
     const item: MenuItem = {
       id: generateId(),
       name: "",
@@ -144,7 +149,14 @@ function MenuEditorInner({ season }: { season: Season }) {
       .filter(Boolean);
   }
 
-  const courseSections: Array<"firstCourse" | "secondCourse" | "thirdCourse"> = [
+  const foodSections: Array<Exclude<CourseSection, "cocktails">> = [
+    "starters",
+    "mains",
+    "pasta",
+    "fish",
+    "vegetable",
+    "sides",
+    "desserts",
     "firstCourse",
     "secondCourse",
     "thirdCourse",
@@ -217,7 +229,7 @@ function MenuEditorInner({ season }: { season: Season }) {
 
       <section>
         <div className="flex flex-wrap gap-2 mb-6 border-b border-blush pb-4">
-          {[...courseSections, "cocktails" as const].map((key) => (
+          {[...foodSections, "cocktails" as const].map((key) => (
             <button
               key={key}
               onClick={() => setActiveSection(key)}
@@ -232,16 +244,16 @@ function MenuEditorInner({ season }: { season: Season }) {
           ))}
         </div>
 
-        {courseSections.includes(activeSection as typeof courseSections[number]) && (
+        {foodSections.includes(activeSection as typeof foodSections[number]) && (
           <div className="space-y-6">
-            {(menu[activeSection as typeof courseSections[number]] as MenuItem[]).map(
+            {(menu[activeSection as typeof foodSections[number]] as MenuItem[]).map(
               (item) => (
                 <div
                   key={item.id}
                   className="border border-blush bg-cream/30 p-5 space-y-3"
                 >
                   <div className="flex justify-between items-start gap-4">
-                    <p className="label-caps text-gold">Course Item</p>
+                    <p className="label-caps text-gold">Menu Item</p>
                     <button
                       onClick={() => removeItem(activeSection, item.id)}
                       className="text-xs text-red-700 hover:underline"
@@ -249,24 +261,39 @@ function MenuEditorInner({ season }: { season: Season }) {
                       Remove
                     </button>
                   </div>
-                  <input
-                    value={item.name}
-                    onChange={(e) =>
-                      updateMenuItem(
-                        activeSection as typeof courseSections[number],
-                        item.id,
-                        "name",
-                        e.target.value
-                      )
-                    }
-                    placeholder="Dish name"
-                    className="admin-input"
-                  />
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <input
+                      value={item.number ?? ""}
+                      onChange={(e) =>
+                        updateMenuItem(
+                          activeSection as typeof foodSections[number],
+                          item.id,
+                          "number",
+                          e.target.value
+                        )
+                      }
+                      placeholder="Number (01)"
+                      className="admin-input"
+                    />
+                    <input
+                      value={item.name}
+                      onChange={(e) =>
+                        updateMenuItem(
+                          activeSection as typeof foodSections[number],
+                          item.id,
+                          "name",
+                          e.target.value
+                        )
+                      }
+                      placeholder="Dish name"
+                      className="admin-input"
+                    />
+                  </div>
                   <textarea
                     value={item.description}
                     onChange={(e) =>
                       updateMenuItem(
-                        activeSection as typeof courseSections[number],
+                        activeSection as typeof foodSections[number],
                         item.id,
                         "description",
                         e.target.value
@@ -280,7 +307,7 @@ function MenuEditorInner({ season }: { season: Season }) {
                     value={item.ingredients.join(", ")}
                     onChange={(e) =>
                       updateMenuItem(
-                        activeSection as typeof courseSections[number],
+                        activeSection as typeof foodSections[number],
                         item.id,
                         "ingredients",
                         parseList(e.target.value)
@@ -290,10 +317,36 @@ function MenuEditorInner({ season }: { season: Season }) {
                     className="admin-input"
                   />
                   <input
+                    value={item.image ?? ""}
+                    onChange={(e) =>
+                      updateMenuItem(
+                        activeSection as typeof foodSections[number],
+                        item.id,
+                        "image",
+                        e.target.value
+                      )
+                    }
+                    placeholder="Image URL"
+                    className="admin-input"
+                  />
+                  <input
+                    value={item.note ?? ""}
+                    onChange={(e) =>
+                      updateMenuItem(
+                        activeSection as typeof foodSections[number],
+                        item.id,
+                        "note",
+                        e.target.value
+                      )
+                    }
+                    placeholder="Note (optional supplement, etc.)"
+                    className="admin-input"
+                  />
+                  <input
                     value={item.winePairing ?? ""}
                     onChange={(e) =>
                       updateMenuItem(
-                        activeSection as typeof courseSections[number],
+                        activeSection as typeof foodSections[number],
                         item.id,
                         "winePairing",
                         e.target.value
@@ -313,7 +366,7 @@ function MenuEditorInner({ season }: { season: Season }) {
                               ? [...item.dietary, tag]
                               : item.dietary.filter((t) => t !== tag);
                             updateMenuItem(
-                              activeSection as typeof courseSections[number],
+                              activeSection as typeof foodSections[number],
                               item.id,
                               "dietary",
                               next
@@ -329,7 +382,7 @@ function MenuEditorInner({ season }: { season: Season }) {
             )}
             <button
               onClick={() =>
-                addMenuItem(activeSection as typeof courseSections[number])
+                addMenuItem(activeSection as typeof foodSections[number])
               }
               className="admin-btn admin-btn-secondary"
             >
@@ -376,9 +429,15 @@ function MenuEditorInner({ season }: { season: Season }) {
                   className="admin-input"
                 />
                 <input
+                  value={item.category ?? ""}
+                  onChange={(e) => updateCocktail(item.id, "category", e.target.value)}
+                  placeholder="Category (Martini Service, Spirit Forward, etc.)"
+                  className="admin-input"
+                />
+                <input
                   value={item.profile ?? ""}
                   onChange={(e) => updateCocktail(item.id, "profile", e.target.value)}
-                  placeholder="Profile (Bright · Herbal · Mineral)"
+                  placeholder="Profile (optional — Bright · Herbal · Mineral)"
                   className="admin-input"
                 />
                 <input
@@ -403,9 +462,15 @@ function MenuEditorInner({ season }: { season: Season }) {
                   className="admin-input resize-y"
                 />
                 <input
+                  value={item.winePairing ?? ""}
+                  onChange={(e) => updateCocktail(item.id, "winePairing", e.target.value)}
+                  placeholder="Pairs with (East Coast oysters, duck breast, etc.)"
+                  className="admin-input"
+                />
+                <input
                   value={item.image ?? ""}
                   onChange={(e) => updateCocktail(item.id, "image", e.target.value)}
-                  placeholder="Image URL"
+                  placeholder="Image URL or path (/menu/spring-2026/ck-1.jpg)"
                   className="admin-input"
                 />
               </div>

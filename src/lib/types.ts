@@ -5,19 +5,29 @@ export type DietaryTag =
   | "dairy-free"
   | "nut-free";
 
-export type CourseSection =
-  | "firstCourse"
-  | "secondCourse"
-  | "thirdCourse"
-  | "cocktails";
+export type LegacyCourseSection = "firstCourse" | "secondCourse" | "thirdCourse";
+
+export type DinnerSection =
+  | "starters"
+  | "mains"
+  | "pasta"
+  | "fish"
+  | "vegetable"
+  | "sides"
+  | "desserts";
+
+export type CourseSection = LegacyCourseSection | DinnerSection | "cocktails";
 
 export interface MenuItem {
   id: string;
+  number?: string;
   name: string;
   description: string;
   ingredients: string[];
   dietary: DietaryTag[];
   winePairing?: string;
+  image?: string;
+  note?: string;
 }
 
 export type CocktailGroup = "dinner" | "digestif";
@@ -26,11 +36,13 @@ export interface CocktailItem {
   id: string;
   number?: string;
   name: string;
+  category?: string;
   profile?: string;
   description: string;
   ingredients: string[];
   preparation?: string;
   image?: string;
+  winePairing?: string;
   group?: CocktailGroup;
 }
 
@@ -38,6 +50,13 @@ export interface MenuSection {
   firstCourse: MenuItem[];
   secondCourse: MenuItem[];
   thirdCourse: MenuItem[];
+  starters: MenuItem[];
+  mains: MenuItem[];
+  pasta: MenuItem[];
+  fish: MenuItem[];
+  vegetable: MenuItem[];
+  sides: MenuItem[];
+  desserts: MenuItem[];
   cocktails: CocktailItem[];
 }
 
@@ -55,8 +74,10 @@ export interface Season {
   heroImage?: string;
   heroCaption?: string;
   cocktailSectionTitle?: string;
+  cocktailSectionSubtitle?: string;
   digestifSectionTitle?: string;
   digestifSectionSubtitle?: string;
+  sectionSubtitles?: Partial<Record<DinnerSection, string>>;
   menu: MenuSection;
   createdAt: string;
   updatedAt: string;
@@ -77,8 +98,50 @@ export const SECTION_LABELS: Record<CourseSection, string> = {
   firstCourse: "First Course",
   secondCourse: "Second Course",
   thirdCourse: "Third Course",
+  starters: "Starters / Aperitivo",
+  mains: "Mains",
+  pasta: "Pasta",
+  fish: "Fish & Lighter Offerings",
+  vegetable: "Vegetable & Vegetarian",
+  sides: "Sides",
+  desserts: "Desserts",
   cocktails: "Cocktails",
 };
+
+export const SECTION_ORDER: CourseSection[] = [
+  "cocktails",
+  "starters",
+  "mains",
+  "pasta",
+  "fish",
+  "vegetable",
+  "sides",
+  "desserts",
+  "firstCourse",
+  "secondCourse",
+  "thirdCourse",
+];
+
+/** Public menu navigation — consolidated for the site header jump links. */
+export type NavGroupId = "cocktails" | "starters" | "mains" | "sides" | "desserts";
+
+export interface NavGroup {
+  id: NavGroupId;
+  label: string;
+  sections: CourseSection[];
+}
+
+export const NAV_GROUPS: NavGroup[] = [
+  { id: "cocktails", label: "Cocktails", sections: ["cocktails"] },
+  { id: "starters", label: "Starters", sections: ["starters"] },
+  {
+    id: "mains",
+    label: "Mains",
+    sections: ["mains", "pasta", "fish", "vegetable", "firstCourse", "secondCourse", "thirdCourse"],
+  },
+  { id: "sides", label: "Sides", sections: ["sides"] },
+  { id: "desserts", label: "Desserts", sections: ["desserts"] },
+];
 
 export const DIETARY_LABELS: Record<DietaryTag, string> = {
   vegetarian: "Vegetarian",
@@ -99,5 +162,12 @@ export const EMPTY_MENU: MenuSection = {
   firstCourse: [],
   secondCourse: [],
   thirdCourse: [],
+  starters: [],
+  mains: [],
+  pasta: [],
+  fish: [],
+  vegetable: [],
+  sides: [],
+  desserts: [],
   cocktails: [],
 };
